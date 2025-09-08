@@ -29,7 +29,7 @@
             font-family: 'Inter', sans-serif;
             color: #e5e7eb;
             /* The main body doesn't scroll; the container inside does. */
-            overflow: hidden;
+            overflow: hidden; 
         }
 
         /* This container holds all content and is the scrollable element */
@@ -51,11 +51,11 @@
             outline: none;
             z-index: 1; /* Sits behind the content */
         }
-
+        
         /* All content sections need a higher z-index to be visible */
         .content-section {
             position: relative;
-            z-index: 10;
+            z-index: 10; 
         }
 
         #animated-bg {
@@ -115,7 +115,7 @@
         }
         .domain-image {
             width: 100%;
-            height: 140%;
+            height: 140%; 
             object-fit: cover;
             object-position: center;
             position: absolute;
@@ -184,7 +184,7 @@
             margin-top: 0.25rem;
             color: #d1d5db; /* Lighter gray for labels */
         }
-
+        
         #theater-overlay {
              z-index: 20;
         }
@@ -246,7 +246,7 @@
             background-color: rgba(0, 0, 0, 0.5);
             transform: scale(1.1);
         }
-
+        
         /* Navbar Styles */
         #navbar.scrolled {
             background-color: rgba(0,0,0,0.7);
@@ -269,14 +269,14 @@
         .nav-link:hover::after {
             width: 100%;
         }
-
+        
     </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&family=Orbitron:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
-
+    
     <!-- Navigation Bar -->
     <header id="navbar" class="fixed top-0 left-0 w-full z-40 text-white p-6 transition-all duration-300">
         <nav class="flex justify-between items-center max-w-7xl mx-auto">
@@ -296,7 +296,7 @@
 
     <!-- 3D Canvas (fixed background) -->
     <canvas id="webgl-canvas"></canvas>
-
+    
     <!-- Animated background grid -->
     <div id="animated-bg"></div>
 
@@ -326,7 +326,7 @@
         <section id="domains-title-section" class="content-section w-full py-16 flex justify-center items-center px-4">
             <h1 class="text-4xl md:text-5xl font-light uppercase tracking-widest text-center text-gray-400">Domains and their Roles</h1>
         </section>
-
+        
         <!-- Section 3: Design & Analysis Domain -->
         <section id="design-section" class="content-section w-full h-screen flex justify-end items-center px-4 md:px-12 lg:px-24 overflow-hidden">
              <div class="domain-image-container">
@@ -371,7 +371,7 @@
                 </div>
             </div>
         </section>
-
+        
         <!-- Section 6: Documentation Domain -->
         <section id="documentation-section" class="content-section w-full h-screen flex justify-start items-center px-4 md:px-12 lg:px-24 overflow-hidden">
              <div class="domain-image-container">
@@ -508,8 +508,8 @@
         const mainContent = document.getElementById('main-content');
         const mainTitle = document.getElementById('main-title');
         const subtitle = document.getElementById('subtitle');
-        const poem = document.getElementById('poem');
-
+        const poem = document.getElementById('poem'); 
+        
         // --- 3D Scene Setup ---
         const canvas = document.getElementById('webgl-canvas');
         const scene = new THREE.Scene();
@@ -525,12 +525,12 @@
         const directionalLight = new THREE.DirectionalLight(0xffffff, 3);
         directionalLight.position.set(5, 5, 5);
         scene.add(directionalLight);
-
+        
         // --- Model Loading ---
         let drone = null;
         let droneMaterials = [];
         const loader = new GLTFLoader();
-
+        
         // --- Animate Loop ---
         const clock = new THREE.Clock();
         function animate() {
@@ -558,7 +558,7 @@
             subtitle.innerHTML = subtitleText.split(' ').map(word => `<span class="inline-block mr-3">${word.split('').map(char => `<span class="title-reveal-char">${char}</span>`).join('')}</span>`).join('');
             poem.innerHTML = poemLines.map(line => `<span class="poem-line block">${line}</span>`).join('');
         }
-
+        
         // --- Typewriter & Loading Sequence ---
         function runLoadingSequence() {
             const textPart1 = "WELCOME TO THE WORLD OF ";
@@ -590,7 +590,7 @@
         }
 
         function startModelLoading() {
-            loader.load('./3d/colored drone.glb',
+            loader.load('./3d/colored drone.glb', 
                 (gltf) => {
                     drone = gltf.scene;
                     drone.scale.set(9.5, 9.5, 9.5);
@@ -610,7 +610,7 @@
                     scene.add(drone);
                     transitionToMainContent();
                 },
-                (xhr) => {
+                (xhr) => { 
                     const percentComplete = (xhr.loaded / xhr.total) * 100;
                     progressBar.style.width = percentComplete + '%';
                     progressText.textContent = Math.round(percentComplete) + '%';
@@ -623,14 +623,14 @@
         }
 
         function transitionToMainContent() {
-            setTimeout(() => {
+            setTimeout(() => { 
                 loaderContainer.style.opacity = '0';
-
+                
                 setTimeout(() => {
                     loaderContainer.style.display = 'none';
                     mainContent.style.opacity = '1';
-
-                    animate();
+                    
+                    animate(); 
                     setupTeamMarquee(); // Setup team content FIRST
                     setupScrollAnimations(); // THEN setup animations that depend on it
                     setupVideoPlayer();
@@ -644,11 +644,11 @@
                     tl.from("#main-title .title-reveal-char", { opacity: 0, y: 50, scale: 0.9, rotationZ: -15, ease: "power3.out", stagger: 0.04, duration: 0.8 });
                     tl.from("#subtitle .title-reveal-char", { opacity: 0, y: 30, ease: "power3.out", stagger: 0.04, duration: 0.8 }, "-=0.6");
                     tl.from(".poem-line", { opacity: 0, y: 25, filter: "blur(5px)", stagger: 0.5, duration: 1.2, ease: "power2.out" }, "-=0.4");
-
+                    
                 }, 750);
             }, 500);
         }
-
+        
         function setupTeamMarquee() {
             const teamData = [
                 { name: 'aditya', domain: 'Design & Analysis' }, { name: 'anupama', domain: 'Design & Analysis' },
@@ -712,7 +712,7 @@
 
             const prevBtn = document.getElementById('team-prev-btn');
             const nextBtn = document.getElementById('team-next-btn');
-
+            
             const setTimeScale = (scale) => gsap.to(marqueeTween, { timeScale: scale, duration: 0.3 });
 
             nextBtn.addEventListener('mousedown', () => setTimeScale(8));
@@ -744,24 +744,24 @@
                 scrollTrigger: {
                     trigger: "#about-section",
                     scroller: "#scroll-container",
-                    start: "top 80%",
-                    end: "bottom bottom",
+                    start: "top 80%", 
+                    end: "bottom bottom", 
                     scrub: 1,
                 }
             });
-
-            aboutTimeline.fromTo(drone.position,
+            
+            aboutTimeline.fromTo(drone.position, 
                 { x: -15, y: 6, z: -6 },
                 { x: 8, y: 0, z: 0 },
                 0
             );
             aboutTimeline.fromTo(drone.rotation,
-                { y: Math.PI / 2 },
-                { y: -0.8 },
+                { y: Math.PI / 2 },       
+                { y: -0.8 },              
                 0
             );
             aboutTimeline.fromTo(camera.position,
-                { z: 5 },
+                { z: 5 },                 
                 { z: 15 },
                 0
             );
@@ -783,8 +783,8 @@
             exitTimeline.to(droneMaterials, { opacity: 0, ease: "power1.in" }, 0);
             exitTimeline.to(drone.position, { z: -5, y: 4, ease: "power1.in" }, 0);
             exitTimeline.to(drone.scale, { x: 0.5, y: 0.5, z: 0.5, ease: "power1.in" }, 0);
-
-
+            
+            
             // Parallax for all domain images
             const domainImages = document.querySelectorAll('.domain-image');
             domainImages.forEach(image => {
@@ -816,7 +816,7 @@
                 ease: "power3.out"
             });
         }
-
+        
         // --- Video Player Logic ---
         function setupVideoPlayer() {
             const videoWrapper = document.querySelector('.video-player-wrapper');
@@ -833,7 +833,7 @@
             const volumeSlider = document.getElementById('volume-slider');
             const fullscreenBtn = document.getElementById('fullscreen-btn');
             const fullscreenIcon = document.getElementById('fullscreen-icon-container');
-
+            
             const playIconSVG = `<svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm11.25 6.75l-6-3.75a.75.75 0 00-1.25.65v7.5a.75.75 0 001.25.65l6-3.75a.75.75 0 000-1.3z"></path></svg>`;
             const pauseIconSVG = `<svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M5.75 4.75a.75.75 0 00-1.5 0v10.5a.75.75 0 001.5 0V4.75zm9 0a.75.75 0 00-1.5 0v10.5a.75.75 0 001.5 0V4.75z"></path></svg>`;
             const volumeHighIconSVG = `<svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2.5a.75.75 0 01.75.75v13.5a.75.75 0 01-1.5 0V3.25A.75.75 0 0110 2.5zM3.5 6.25a.75.75 0 01.75.75v6a.75.75 0 01-1.5 0V7a.75.75 0 01.75-.75zM16.5 6.25a.75.75 0 01.75.75v6a.75.75 0 01-1.5 0V7a.75.75 0 01.75-.75z"></path></svg>`;
@@ -916,7 +916,7 @@
                     fullscreenIcon.innerHTML = fullscreenIconSVG;
                 }
             });
-
+            
             playPauseBtn.addEventListener('click', togglePlay);
             rewindBtn.addEventListener('click', () => skip(-10));
             forwardBtn.addEventListener('click', () => skip(10));
@@ -930,7 +930,7 @@
                 initialPlayOverlay.classList.remove('hidden'); // Show big play button again when video ends
                 videoWrapper.classList.remove('playing');
             });
-
+            
         }
 
         function setupNavbar() {
@@ -960,7 +960,7 @@
                 });
             });
         }
-
+        
         // --- Start the whole sequence ---
         setupContent();
         runLoadingSequence();
