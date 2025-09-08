@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Airborne</title>
-    <link rel="icon" type="image/jpeg" href="./logos/nav logo.jpg">
+    <link rel="icon" type="image/jpeg" href="logos/nav logo.jpg">
     <!-- Tailwind CSS for styling -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- GSAP for smooth animations -->
@@ -281,7 +281,7 @@
     <header id="navbar" class="fixed top-0 left-0 w-full z-40 text-white p-6 transition-all duration-300">
         <nav class="flex justify-between items-center max-w-7xl mx-auto">
             <a href="#main-content" class="text-2xl font-bold tracking-wider nav-logo flex items-center gap-4">
-                <img src="./logos/nav logo.jpg" alt="Airborne Logo" class="h-10 w-auto rounded-full">
+                <img src="logos/nav logo.jpg" alt="Airborne Logo" class="h-10 w-auto rounded-full">
                 <span>AIRBORNE</span>
             </a>
             <ul class="hidden md:flex items-center space-x-10 uppercase text-sm tracking-widest">
@@ -330,7 +330,7 @@
         <!-- Section 3: Design & Analysis Domain -->
         <section id="design-section" class="content-section w-full h-screen flex justify-end items-center px-4 md:px-12 lg:px-24 overflow-hidden">
              <div class="domain-image-container">
-                <img src="./domain pics/design domain.jpeg" alt="Design and Analysis" class="domain-image">
+                <img src="domain pics/design domain.jpeg" alt="Design and Analysis" class="domain-image">
              </div>
              <div class="max-w-2xl text-right">
                 <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white uppercase tracking-wider">Design & Analysis</h2>
@@ -345,7 +345,7 @@
         <!-- Section 4: Avionics Domain -->
         <section id="avionics-section" class="content-section w-full h-screen flex justify-start items-center px-4 md:px-12 lg:px-24 overflow-hidden">
              <div class="domain-image-container">
-                <img src="./domain pics/avionics domain.jpg" alt="Avionics" class="domain-image" id="avionics-image">
+                <img src="domain pics/avionics domain.jpg" alt="Avionics" class="domain-image" id="avionics-image">
              </div>
              <div class="max-w-2xl text-left">
                 <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white uppercase tracking-wider">Avionics</h2>
@@ -360,7 +360,7 @@
         <!-- Section 5: ML Domain -->
         <section id="ml-section" class="content-section w-full h-screen flex justify-end items-center px-4 md:px-12 lg:px-24 overflow-hidden">
              <div class="domain-image-container">
-                <img src="./domain pics/ML domain.jpg" alt="Machine Learning" class="domain-image" id="ml-image">
+                <img src="domain pics/ML domain.jpg" alt="Machine Learning" class="domain-image" id="ml-image">
              </div>
              <div class="max-w-2xl text-right">
                 <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white uppercase tracking-wider">Machine Learning</h2>
@@ -375,7 +375,7 @@
         <!-- Section 6: Documentation Domain -->
         <section id="documentation-section" class="content-section w-full h-screen flex justify-start items-center px-4 md:px-12 lg:px-24 overflow-hidden">
              <div class="domain-image-container">
-                <img src="./domain pics/documentation domain.png" alt="Documentation" class="domain-image" id="documentation-image">
+                <img src="domain pics/documentation domain.png" alt="Documentation" class="domain-image" id="documentation-image">
              </div>
              <div class="max-w-2xl text-left">
                 <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white uppercase tracking-wider">Documentation</h2>
@@ -390,7 +390,7 @@
         <!-- Section 7: Legacy Video -->
         <section id="legacy-video-section" class="content-section w-full h-screen flex flex-col justify-center items-center overflow-hidden">
             <div class="video-player-wrapper">
-                <video id="legacy-video" src="./video/Airborne.mp4" loop playsinline></video>
+                <video id="legacy-video" src="video/Airborne.mp4" loop playsinline></video>
                 <div id="initial-play-overlay" class="absolute inset-0 flex flex-col justify-center items-center bg-black bg-opacity-30 cursor-pointer group">
                     <h1 class="text-4xl md:text-5xl font-light uppercase tracking-widest text-center text-gray-300 mb-8">THE LEGACY OF THE AIRBORNE</h1>
                     <button id="initial-play-btn" class="w-24 h-24 rounded-full bg-white bg-opacity-10 backdrop-blur-sm border border-white border-opacity-20 flex justify-center items-center text-white transition-all duration-300 group-hover:scale-110 group-hover:bg-opacity-20">
@@ -590,7 +590,7 @@
         }
 
         function startModelLoading() {
-            loader.load('./3d/colored drone.glb', 
+            loader.load('3d/colored drone.glb', 
                 (gltf) => {
                     drone = gltf.scene;
                     drone.scale.set(9.5, 9.5, 9.5);
@@ -685,7 +685,7 @@
                 card.className = 'team-marquee-card';
                 const roleHTML = member.role ? `<p class="text-sm font-semibold text-red-500">${member.role}</p>` : '';
                 card.innerHTML = `
-                    <img src="./members/${member.name}.jpg" alt="${member.name}" class="team-card-image">
+                    <img src="members/${member.name}.jpg" alt="${member.name}" class="team-card-image">
                     <div class="team-card-info flex flex-col justify-end h-full p-4 bg-gradient-to-t from-black/90 via-black/60 to-transparent">
                         <h3 class="font-bold text-lg uppercase tracking-wider text-white">${member.name}</h3>
                         ${roleHTML}
